@@ -8,19 +8,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --chrome: rgba(245,245,247,0.92);
-      --card: #ffffff;
+      --glass: rgba(255,255,255,0.55);
+      --glass-border: rgba(255,255,255,0.7);
       --text: #1d1d1f;
-      --muted: #86868b;
-      --border: #d2d2d7;
-      --accent: #0071e3;
-      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --muted: #6e6e73;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
-      background: linear-gradient(180deg, #f5f5f7 0%, #e8e8ed 100%);
+      background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 40%, #2d1b4e 70%, #1e3a5f 100%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -28,14 +25,14 @@
       overflow: hidden;
     }
     .browser-chrome {
-      background: var(--chrome);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid var(--border);
-      padding: 0.6rem 1rem;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(40px) saturate(200%);
+      -webkit-backdrop-filter: blur(40px) saturate(200%);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding: 0.55rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -43,13 +40,12 @@
     .traffic-lights {
       display: flex;
       gap: 8px;
-      margin-right: 4px;
     }
     .light {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+      box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.2), 0 1px 1px rgba(255,255,255,0.5);
     }
     .red { background: #ff5f57; }
     .yellow { background: #febc2e; }
@@ -57,7 +53,7 @@
     .nav-btn {
       background: transparent;
       border: none;
-      color: #86868b;
+      color: #6e6e73;
       width: 28px;
       height: 28px;
       border-radius: 6px;
@@ -66,29 +62,28 @@
       justify-content: center;
       cursor: pointer;
     }
-    .nav-btn:hover { background: rgba(0,0,0,0.06); color: #1d1d1f; }
+    .nav-btn:hover { background: rgba(0,0,0,0.08); }
     .address-bar {
       flex: 1;
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d2d2d7;
-      border-radius: 10px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 12px;
       padding: 0.4rem 0.9rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .address-bar input {
       flex: 1;
       background: transparent;
       border: none;
       color: #1d1d1f;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
-    .address-bar input::placeholder { color: #86868b; }
     .main {
       flex: 1;
       position: relative;
@@ -97,7 +92,7 @@
     #home {
       height: 100%;
       overflow-y: auto;
-      padding: 2.5rem 1.5rem 3rem;
+      padding: 2rem 1.5rem 6rem;
     }
     #browser-frame {
       position: absolute;
@@ -110,109 +105,121 @@
     }
     .hero {
       text-align: center;
-      padding: 1.5rem 1rem 0.5rem;
+      padding: 1rem 0 0.5rem;
+      color: white;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
     }
     .hero h1 {
-      font-size: 3.2rem;
+      font-size: 3.4rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #1d1d1f;
+      letter-spacing: -0.04em;
     }
-    .hero p { color: var(--muted); margin-top: 0.4rem; font-size: 1.05rem; }
+    .hero p { opacity: 0.85; margin-top: 0.3rem; }
     .search-wrap {
-      max-width: 520px;
-      margin: 1.5rem auto 1.75rem;
+      max-width: 480px;
+      margin: 1.2rem auto 1.5rem;
       position: relative;
     }
     .search-wrap input {
       width: 100%;
-      background: #ffffff;
-      border: 1px solid #d2d2d7;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.5);
       color: #1d1d1f;
-      padding: 0.8rem 1rem 0.8rem 2.7rem;
-      border-radius: 12px;
+      padding: 0.75rem 1rem 0.75rem 2.6rem;
+      border-radius: 14px;
       font-size: 0.95rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .search-wrap i {
       position: absolute;
-      left: 1rem;
+      left: 0.95rem;
       top: 50%;
       transform: translateY(-50%);
-      color: #86868b;
+      color: #6e6e73;
     }
-    .quick-links {
-      display: flex;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-    .quick-link {
-      background: #ffffff;
-      border: 1px solid #d2d2d7;
-      border-radius: 20px;
-      padding: 0.45rem 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: #1d1d1f;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 500;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    }
-    .quick-link:hover { background: #f5f5f7; }
-    .games-grid {
+    .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.1rem;
-      max-width: 1280px;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1.4rem 1rem;
+      max-width: 1100px;
       margin: 0 auto;
+      justify-items: center;
     }
-    .game-card {
-      background: #ffffff;
-      border: 1px solid #d2d2d7;
-      border-radius: 14px;
-      overflow: hidden;
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       cursor: pointer;
-      transition: all 0.18s ease;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      width: 88px;
+      text-align: center;
     }
-    .game-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-    }
-    .thumb {
-      height: 130px;
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
       background-size: cover;
       background-position: center;
-      position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s;
+      border: 1px solid rgba(255,255,255,0.25);
     }
-    .thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.35), transparent 50%);
+    .app:hover .app-icon {
+      transform: scale(1.08);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
-    .game-card .info { padding: 0.85rem 1rem 1rem; }
-    .game-card h3 { font-size: 0.95rem; font-weight: 600; }
-    .game-card p { color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
+    .app-label {
+      margin-top: 0.4rem;
+      font-size: 0.72rem;
+      color: white;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      font-weight: 500;
+      max-width: 90px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 22px;
+      padding: 0.5rem 0.8rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 40;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .dock-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.15s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .dock-item:hover { transform: scale(1.15) translateY(-4px); }
     #player-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(0,0,0,0.75);
       display: none;
       z-index: 100;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
     }
     #player-modal.active { display: block; }
     #game-iframe { width: 100%; height: 100%; border: none; }
     .close-btn {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(255,255,255,0.15);
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
       color: white;
       border: none;
       width: 36px;
@@ -222,7 +229,6 @@
       z-index: 10;
       backdrop-filter: blur(10px);
     }
-    .close-btn:hover { background: rgba(255,255,255,0.25); }
   </style>
 </head>
 <body>
@@ -250,19 +256,14 @@
       </div>
       <div class="search-wrap">
         <i data-lucide="search"></i>
-        <input type="text" id="search" placeholder="Search games..." oninput="filterGames()">
+        <input type="text" id="search" placeholder="Search apps..." oninput="filterGames()">
       </div>
-      <div class="quick-links">
-        <a class="quick-link" href="#" onclick="loadUrl('https://www.google.com');return false;"><i data-lucide="search"></i> Google</a>
-        <a class="quick-link" href="#" onclick="loadUrl('https://www.youtube.com');return false;"><i data-lucide="youtube"></i> YouTube</a>
-        <a class="quick-link" href="#" onclick="loadUrl('https://github.com');return false;"><i data-lucide="github"></i> GitHub</a>
-        <a class="quick-link" href="#" onclick="loadUrl('https://now.gg');return false;"><i data-lucide="gamepad"></i> now.gg</a>
-        <a class="quick-link" href="#" onclick="loadUrl('https://www.reddit.com');return false;"><i data-lucide="message-circle"></i> Reddit</a>
-      </div>
-      <div class="games-grid" id="games-grid"></div>
+      <div class="apps-grid" id="apps-grid"></div>
     </div>
     <iframe id="browser-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
   </div>
+
+  <div class="dock" id="dock"></div>
 
   <div id="player-modal">
     <button class="close-btn" onclick="closePlayer()"><i data-lucide="x"></i></button>
@@ -271,46 +272,52 @@
 
   <script>
     const games = [
-      { title: "Eaglercraft 1.8.8", desc: "Minecraft 1.8.8 in browser", image: "https://eaglercraft.com/en/play/opengraph-image-sr9ziu?d26f11a937960d84", url: "https://eaglercraft.com/play" },
-      { title: "Minecraft Rust Edition", desc: "Rust browser Minecraft clone", image: "https://opengraph.githubassets.com/5de0ae17b9f5d29af2755e225dac29beb47769ab3e155d7a0b1566e0b870182f/aykamko/minecrust", url: "https://aykamko.github.io/minecrust" },
-      { title: "OpenCraft", desc: "Voxel sandbox in Rust/WASM", image: "https://opengraph.githubassets.com/bc9ea595ba2f6e7a25b2db85850fb05ade96212da7a3023506defb194caf6919/Sidem/OpenCraft", url: "https://sidem.github.io/OpenCraft/" },
-      { title: "Minecraft Classic", desc: "Official classic version", image: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Games_Subnav_Minecraft-Classic.jpg", url: "https://classic.minecraft.net" },
-      { title: "Slope", desc: "Endless 3D runner", image: "https://slopegame.online/game/slope/slope-logo.png", url: "https://slopegame.online/game/slope/" },
-      { title: "1v1.LOL", desc: "Build & battle", image: "https://1v1.lol/favicon.ico", url: "https://1v1.lol" },
-      { title: "Krunker", desc: "Fast-paced FPS", image: "https://krunker.io/img/krunker_logo.png", url: "https://krunker.io" },
-      { title: "Cookie Clicker", desc: "Idle clicker classic", image: "https://orteil.dashnet.org/cookieclicker/img/icon.png", url: "https://orteil.dashnet.org/cookieclicker/" },
-      { title: "2048", desc: "Slide tiles puzzle", image: "https://play2048.co/meta/apple-touch-icon.png", url: "https://play2048.co" },
-      { title: "Snake", desc: "Classic snake", image: "https://playsnake.org/favicon.ico", url: "https://playsnake.org" },
-      { title: "Tetris", desc: "Stack the blocks", image: "https://tetris.com/favicon.ico", url: "https://tetris.com/play-tetris" },
-      { title: "Retro Bowl", desc: "Pixel football", image: "https://retrobowl.me/favicon.ico", url: "https://retrobowl.me" },
-      { title: "Run 3", desc: "Space tunnel runner", image: "https://www.coolmathgames.com/sites/default/files/styles/game_thumbnail/public/run3.png", url: "https://www.coolmathgames.com/0-run-3" },
-      { title: "Shell Shockers", desc: "Egg FPS", image: "https://shellshock.io/favicon.ico", url: "https://shellshock.io" },
-      { title: "Geometry Dash", desc: "Rhythm platformer", image: "https://www.geometrydash.io/favicon.ico", url: "https://www.geometrydash.io" },
-      { title: "Happy Wheels", desc: "Ragdoll physics", image: "https://totaljerkface.com/favicon.ico", url: "https://totaljerkface.com/happy_wheels.tjf" },
-      { title: "Slime Rancher (Offline)", desc: "Offline HTML build", image: "https://raw.githubusercontent.com/Qixeley/unblocked-games-site/main/Slimerancher_OFFLINEBUILD.html", url: "Slimerancher_OFFLINEBUILD.html" }
+      { title: "Eaglercraft", image: "https://eaglercraft.com/en/play/opengraph-image-sr9ziu?d26f11a937960d84", url: "https://eaglercraft.com/play" },
+      { title: "Minecraft Rust", image: "https://opengraph.githubassets.com/5de0ae17b9f5d29af2755e225dac29beb47769ab3e155d7a0b1566e0b870182f/aykamko/minecrust", url: "https://aykamko.github.io/minecrust" },
+      { title: "OpenCraft", image: "https://opengraph.githubassets.com/bc9ea595ba2f6e7a25b2db85850fb05ade96212da7a3023506defb194caf6919/Sidem/OpenCraft", url: "https://sidem.github.io/OpenCraft/" },
+      { title: "Minecraft Classic", image: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Games_Subnav_Minecraft-Classic.jpg", url: "https://classic.minecraft.net" },
+      { title: "Slope", image: "https://slopegame.online/game/slope/slope-logo.png", url: "https://slopegame.online/game/slope/" },
+      { title: "1v1.LOL", image: "https://1v1.lol/favicon.ico", url: "https://1v1.lol" },
+      { title: "Krunker", image: "https://krunker.io/img/krunker_logo.png", url: "https://krunker.io" },
+      { title: "Cookie Clicker", image: "https://orteil.dashnet.org/cookieclicker/img/icon.png", url: "https://orteil.dashnet.org/cookieclicker/" },
+      { title: "2048", image: "https://play2048.co/meta/apple-touch-icon.png", url: "https://play2048.co" },
+      { title: "Snake", image: "https://playsnake.org/favicon.ico", url: "https://playsnake.org" },
+      { title: "Tetris", image: "https://tetris.com/favicon.ico", url: "https://tetris.com/play-tetris" },
+      { title: "Retro Bowl", image: "https://retrobowl.me/favicon.ico", url: "https://retrobowl.me" },
+      { title: "Run 3", image: "https://www.coolmathgames.com/sites/default/files/styles/game_thumbnail/public/run3.png", url: "https://www.coolmathgames.com/0-run-3" },
+      { title: "Shell Shockers", image: "https://shellshock.io/favicon.ico", url: "https://shellshock.io" },
+      { title: "Geometry Dash", image: "https://www.geometrydash.io/favicon.ico", url: "https://www.geometrydash.io" },
+      { title: "Happy Wheels", image: "https://totaljerkface.com/favicon.ico", url: "https://totaljerkface.com/happy_wheels.tjf" },
+      { title: "Slime Rancher", image: "https://raw.githubusercontent.com/Qixeley/unblocked-games-site/main/Slimerancher_OFFLINEBUILD.html", url: "Slimerancher_OFFLINEBUILD.html" }
     ];
 
     let filtered = [...games];
     const urlInput = document.getElementById('url-input');
     const home = document.getElementById('home');
     const frame = document.getElementById('browser-frame');
-
     const SCRAMJET_EMBED = 'https://destroyed12121.github.io/staticsjv2/embed.html#';
 
-    function renderGames() {
-      document.getElementById('games-grid').innerHTML = filtered.map(g => `
-        <div class="game-card" onclick="playGame('${g.url}')">
-          <div class="thumb" style="background-image:url('${g.image || ''}')"></div>
-          <div class="info"><h3>${g.title}</h3><p>${g.desc}</p></div>
+    function renderApps() {
+      document.getElementById('apps-grid').innerHTML = filtered.map(g => `
+        <div class="app" onclick="playGame('${g.url}')">
+          <div class="app-icon" style="background-image:url('${g.image || ''}')"></div>
+          <div class="app-label">${g.title}</div>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
+    function renderDock() {
+      const dockGames = games.slice(0, 7);
+      document.getElementById('dock').innerHTML = dockGames.map(g => `
+        <div class="dock-item" style="background-image:url('${g.image || ''}')" onclick="playGame('${g.url}')" title="${g.title}"></div>
+      `).join('');
+    }
+
     function filterGames() {
       const q = document.getElementById('search').value.toLowerCase();
-      filtered = games.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
-      renderGames();
+      filtered = games.filter(g => g.title.toLowerCase().includes(q));
+      renderApps();
     }
 
     function loadUrl(url) {
@@ -355,7 +362,8 @@
       document.getElementById('game-iframe').src = '';
     }
 
-    renderGames();
+    renderApps();
+    renderDock();
     lucide.createIcons();
   </script>
 </body>
