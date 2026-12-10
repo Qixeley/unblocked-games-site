@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aether</title>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0c0e;
-      --chrome: #111113;
-      --card: #18181b;
-      --accent: #ef4444;
-      --text: #fafafa;
-      --muted: #a1a1aa;
-      --border: #27272a;
+      --bg: #f5f5f7;
+      --chrome: rgba(245,245,247,0.92);
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #86868b;
+      --border: #d2d2d7;
+      --accent: #0071e3;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #0c0c0e;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, #f5f5f7 0%, #e8e8ed 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -27,51 +28,67 @@
       overflow: hidden;
     }
     .browser-chrome {
-      background: rgba(17,17,19,0.95);
-      backdrop-filter: blur(12px);
+      background: var(--chrome);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       border-bottom: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
+      padding: 0.6rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       position: sticky;
       top: 0;
       z-index: 50;
     }
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+      margin-right: 4px;
+    }
+    .light {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+    }
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
     .nav-btn {
       background: transparent;
       border: none;
-      color: var(--muted);
-      width: 32px;
-      height: 32px;
+      color: #86868b;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .nav-btn:hover { background: #27272a; color: var(--text); }
+    .nav-btn:hover { background: rgba(0,0,0,0.06); color: #1d1d1f; }
     .address-bar {
       flex: 1;
-      background: #18181b;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 0.35rem 0.9rem;
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      border-radius: 10px;
+      padding: 0.4rem 0.9rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
     .address-bar input {
       flex: 1;
       background: transparent;
       border: none;
-      color: var(--text);
+      color: #1d1d1f;
       font-size: 0.9rem;
       outline: none;
-      width: 100%;
     }
-    .address-bar input::placeholder { color: var(--muted); }
+    .address-bar input::placeholder { color: #86868b; }
     .main {
       flex: 1;
       position: relative;
@@ -80,7 +97,7 @@
     #home {
       height: 100%;
       overflow-y: auto;
-      padding: 2rem 1.5rem;
+      padding: 2.5rem 1.5rem 3rem;
     }
     #browser-frame {
       position: absolute;
@@ -89,115 +106,139 @@
       height: 100%;
       border: none;
       display: none;
-      background: #000;
+      background: #fff;
     }
     .hero {
       text-align: center;
-      padding: 2rem 1rem 1rem;
+      padding: 1.5rem 1rem 0.5rem;
     }
     .hero h1 {
-      font-size: 4rem;
-      font-weight: 800;
-      color: #ef4444;
+      font-size: 3.2rem;
+      font-weight: 700;
       letter-spacing: -0.03em;
-      text-shadow: 0 0 30px rgba(239,68,68,0.35);
+      color: #1d1d1f;
     }
-    .hero p { color: var(--muted); margin-top: 0.25rem; }
+    .hero p { color: var(--muted); margin-top: 0.4rem; font-size: 1.05rem; }
     .search-wrap {
-      max-width: 480px;
-      margin: 1.25rem auto;
+      max-width: 520px;
+      margin: 1.5rem auto 1.75rem;
       position: relative;
     }
     .search-wrap input {
       width: 100%;
-      background: #18181b;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.75rem 1rem 0.75rem 2.6rem;
-      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      color: #1d1d1f;
+      padding: 0.8rem 1rem 0.8rem 2.7rem;
+      border-radius: 12px;
       font-size: 0.95rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .search-wrap i {
       position: absolute;
       left: 1rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
+      color: #86868b;
     }
     .quick-links {
       display: flex;
       justify-content: center;
-      gap: 0.75rem;
-      margin: 1.5rem 0 2rem;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
       flex-wrap: wrap;
     }
     .quick-link {
-      background: #18181b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.6rem 0.9rem;
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      border-radius: 20px;
+      padding: 0.45rem 0.9rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      color: var(--text);
+      gap: 0.35rem;
+      color: #1d1d1f;
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 500;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
-    .quick-link:hover { background: #27272a; }
+    .quick-link:hover { background: #f5f5f7; }
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 0.9rem;
-      max-width: 1200px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.1rem;
+      max-width: 1280px;
       margin: 0 auto;
     }
     .game-card {
-      background: #18181b;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #d2d2d7;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
-    .game-card:hover { transform: translateY(-2px); }
-    .thumb { height: 100px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-    .game-card .info { padding: 0.75rem 0.9rem; }
-    .game-card h3 { font-size: 0.9rem; }
-    .game-card p { color: var(--muted); font-size: 0.75rem; }
+    .game-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .thumb {
+      height: 130px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.35), transparent 50%);
+    }
+    .game-card .info { padding: 0.85rem 1rem 1rem; }
+    .game-card h3 { font-size: 0.95rem; font-weight: 600; }
+    .game-card p { color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
     #player-modal {
       position: fixed;
       inset: 0;
-      background: #000;
+      background: rgba(0,0,0,0.85);
       display: none;
       z-index: 100;
+      backdrop-filter: blur(8px);
     }
     #player-modal.active { display: block; }
     #game-iframe { width: 100%; height: 100%; border: none; }
     .close-btn {
       position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      background: #27272a;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.15);
       color: white;
       border: none;
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 50%;
       cursor: pointer;
       z-index: 10;
+      backdrop-filter: blur(10px);
     }
+    .close-btn:hover { background: rgba(255,255,255,0.25); }
   </style>
 </head>
 <body>
   <div class="browser-chrome">
+    <div class="traffic-lights">
+      <div class="light red"></div>
+      <div class="light yellow"></div>
+      <div class="light green"></div>
+    </div>
     <button class="nav-btn" id="back"><i data-lucide="chevron-left"></i></button>
     <button class="nav-btn" id="forward"><i data-lucide="chevron-right"></i></button>
     <button class="nav-btn" id="reload"><i data-lucide="rotate-cw"></i></button>
     <button class="nav-btn" id="home-btn"><i data-lucide="home"></i></button>
     <div class="address-bar">
-      <i data-lucide="lock" style="width:14px;height:14px;"></i>
-      <input type="text" id="url-input" placeholder="aether://home or type a URL" value="aether://home">
+      <i data-lucide="lock" style="width:14px;height:14px;color:#28c840;"></i>
+      <input type="text" id="url-input" placeholder="aether://home" value="aether://home">
     </div>
   </div>
 
@@ -230,19 +271,23 @@
 
   <script>
     const games = [
-      { title: "Slime Rancher (Offline)", desc: "Full offline HTML build", thumbText: "Slime", color: "#22c55e", url: "Slimerancher_OFFLINEBUILD.html" },
-      { title: "Eaglercraft 1.8.8", desc: "Minecraft 1.8.8", thumbText: "MC 1.8", color: "#16a34a", url: "https://eaglercraft.com/play" },
-      { title: "Minecraft Rust Edition", desc: "Browser Minecraft clone written in Rust (Horizon-style)", thumbText: "MC Rust", color: "#ea580c", url: "https://aykamko.github.io/minecrust" },
-      { title: "OpenCraft", desc: "Voxel sandbox + factory in Rust/WASM", thumbText: "OpenCraft", color: "#f97316", url: "https://sidem.github.io/OpenCraft/" },
-      { title: "Minecraft Classic", desc: "Classic version", thumbText: "Classic", color: "#65a30d", url: "https://classic.minecraft.net" },
-      { title: "Slope", desc: "Endless runner", thumbText: "Slope", color: "#6366f1", url: "https://slopegame.online/game/slope/" },
-      { title: "1v1.LOL", desc: "Build & battle", thumbText: "1v1", color: "#10b981", url: "https://1v1.lol" },
-      { title: "Cookie Clicker", desc: "Click the cookie", thumbText: "Cookie", color: "#d97706", url: "https://orteil.dashnet.org/cookieclicker/" },
-      { title: "2048", desc: "Slide tiles", thumbText: "2048", color: "#06b6d4", url: "https://play2048.co" },
-      { title: "Snake", desc: "Classic snake", thumbText: "Snake", color: "#22c55e", url: "https://playsnake.org" },
-      { title: "Tetris", desc: "Stack blocks", thumbText: "Tetris", color: "#ec4899", url: "https://tetris.com/play-tetris" },
-      { title: "Run 3", desc: "Space runner", thumbText: "Run 3", color: "#8b5cf6", url: "https://www.coolmathgames.com/0-run-3" },
-      { title: "Retro Bowl", desc: "Football", thumbText: "Retro", color: "#f59e0b", url: "https://retrobowl.me" }
+      { title: "Eaglercraft 1.8.8", desc: "Minecraft 1.8.8 in browser", image: "https://eaglercraft.com/en/play/opengraph-image-sr9ziu?d26f11a937960d84", url: "https://eaglercraft.com/play" },
+      { title: "Minecraft Rust Edition", desc: "Rust browser Minecraft clone", image: "https://opengraph.githubassets.com/5de0ae17b9f5d29af2755e225dac29beb47769ab3e155d7a0b1566e0b870182f/aykamko/minecrust", url: "https://aykamko.github.io/minecrust" },
+      { title: "OpenCraft", desc: "Voxel sandbox in Rust/WASM", image: "https://opengraph.githubassets.com/bc9ea595ba2f6e7a25b2db85850fb05ade96212da7a3023506defb194caf6919/Sidem/OpenCraft", url: "https://sidem.github.io/OpenCraft/" },
+      { title: "Minecraft Classic", desc: "Official classic version", image: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Games_Subnav_Minecraft-Classic.jpg", url: "https://classic.minecraft.net" },
+      { title: "Slope", desc: "Endless 3D runner", image: "https://slopegame.online/game/slope/slope-logo.png", url: "https://slopegame.online/game/slope/" },
+      { title: "1v1.LOL", desc: "Build & battle", image: "https://1v1.lol/favicon.ico", url: "https://1v1.lol" },
+      { title: "Krunker", desc: "Fast-paced FPS", image: "https://krunker.io/img/krunker_logo.png", url: "https://krunker.io" },
+      { title: "Cookie Clicker", desc: "Idle clicker classic", image: "https://orteil.dashnet.org/cookieclicker/img/icon.png", url: "https://orteil.dashnet.org/cookieclicker/" },
+      { title: "2048", desc: "Slide tiles puzzle", image: "https://play2048.co/meta/apple-touch-icon.png", url: "https://play2048.co" },
+      { title: "Snake", desc: "Classic snake", image: "https://playsnake.org/favicon.ico", url: "https://playsnake.org" },
+      { title: "Tetris", desc: "Stack the blocks", image: "https://tetris.com/favicon.ico", url: "https://tetris.com/play-tetris" },
+      { title: "Retro Bowl", desc: "Pixel football", image: "https://retrobowl.me/favicon.ico", url: "https://retrobowl.me" },
+      { title: "Run 3", desc: "Space tunnel runner", image: "https://www.coolmathgames.com/sites/default/files/styles/game_thumbnail/public/run3.png", url: "https://www.coolmathgames.com/0-run-3" },
+      { title: "Shell Shockers", desc: "Egg FPS", image: "https://shellshock.io/favicon.ico", url: "https://shellshock.io" },
+      { title: "Geometry Dash", desc: "Rhythm platformer", image: "https://www.geometrydash.io/favicon.ico", url: "https://www.geometrydash.io" },
+      { title: "Happy Wheels", desc: "Ragdoll physics", image: "https://totaljerkface.com/favicon.ico", url: "https://totaljerkface.com/happy_wheels.tjf" },
+      { title: "Slime Rancher (Offline)", desc: "Offline HTML build", image: "https://raw.githubusercontent.com/Qixeley/unblocked-games-site/main/Slimerancher_OFFLINEBUILD.html", url: "Slimerancher_OFFLINEBUILD.html" }
     ];
 
     let filtered = [...games];
@@ -250,13 +295,12 @@
     const home = document.getElementById('home');
     const frame = document.getElementById('browser-frame');
 
-    // Public Scramjet static embed
     const SCRAMJET_EMBED = 'https://destroyed12121.github.io/staticsjv2/embed.html#';
 
     function renderGames() {
       document.getElementById('games-grid').innerHTML = filtered.map(g => `
         <div class="game-card" onclick="playGame('${g.url}')">
-          <div class="thumb" style="background:linear-gradient(135deg, ${g.color}22, ${g.color}44); color:${g.color};">${g.thumbText}</div>
+          <div class="thumb" style="background-image:url('${g.image || ''}')"></div>
           <div class="info"><h3>${g.title}</h3><p>${g.desc}</p></div>
         </div>
       `).join('');
@@ -273,7 +317,6 @@
       if (!url) return;
       if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
       urlInput.value = url;
-      // Route through Scramjet proxy
       frame.src = SCRAMJET_EMBED + encodeURIComponent(url);
       frame.style.display = 'block';
       home.style.display = 'none';
@@ -303,7 +346,6 @@
     document.getElementById('forward').onclick = () => history.forward();
 
     function playGame(url) {
-      // Games can also go through the proxy if desired, but keep direct for offline/local
       document.getElementById('game-iframe').src = url;
       document.getElementById('player-modal').classList.add('active');
     }
