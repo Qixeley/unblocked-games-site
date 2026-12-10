@@ -5,269 +5,249 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aether</title>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --glass: rgba(255,255,255,0.55);
-      --glass-border: rgba(255,255,255,0.7);
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
-      background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 40%, #2d1b4e 70%, #1e3a5f 100%);
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      height: 100vh;
       overflow: hidden;
+      background: #0a1628 url('https://wallpapers.com/images/hd/macos-tahoe-dark-mode-wallpaper-cc6dlv2tp1kjvmv2.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      transition: background 0.4s;
     }
-    .browser-chrome {
+    body.light {
+      background: #c8e0f0 url('https://basicappleguy.com/s/iPadL_Light-2.png') center/cover no-repeat;
+      color: #1d1d1f;
+    }
+    .menu-bar {
+      height: 28px;
       background: rgba(255,255,255,0.65);
       backdrop-filter: blur(40px) saturate(200%);
       -webkit-backdrop-filter: blur(40px) saturate(200%);
-      border-bottom: 1px solid rgba(255,255,255,0.4);
-      padding: 0.55rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 500;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      border-bottom: 0.5px solid rgba(255,255,255,0.3);
     }
-    .traffic-lights {
-      display: flex;
-      gap: 8px;
-    }
-    .light {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.2), 0 1px 1px rgba(255,255,255,0.5);
-    }
-    .red { background: #ff5f57; }
-    .yellow { background: #febc2e; }
-    .green { background: #28c840; }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: #6e6e73;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .nav-btn:hover { background: rgba(0,0,0,0.08); }
-    .address-bar {
-      flex: 1;
-      max-width: 640px;
-      margin: 0 auto;
-      background: rgba(255,255,255,0.75);
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 12px;
-      padding: 0.4rem 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
-    .address-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #1d1d1f;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    .main {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-    #home {
-      height: 100%;
-      overflow-y: auto;
-      padding: 2rem 1.5rem 6rem;
-    }
-    #browser-frame {
+    body.light .menu-bar { background: rgba(255,255,255,0.75); color: #1d1d1f; }
+    .menu-left { display: flex; gap: 16px; align-items: center; }
+    .menu-right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+    .menu-item { cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .menu-item:hover { background: rgba(0,0,0,0.08); }
+    .status-icon { cursor: pointer; opacity: 0.9; }
+    .desktop {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: none;
-      background: #fff;
-    }
-    .hero {
-      text-align: center;
-      padding: 1rem 0 0.5rem;
-      color: white;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
-    }
-    .hero h1 {
-      font-size: 3.4rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-    }
-    .hero p { opacity: 0.85; margin-top: 0.3rem; }
-    .search-wrap {
-      max-width: 480px;
-      margin: 1.2rem auto 1.5rem;
-      position: relative;
-    }
-    .search-wrap input {
-      width: 100%;
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.5);
-      color: #1d1d1f;
-      padding: 0.75rem 1rem 0.75rem 2.6rem;
-      border-radius: 14px;
-      font-size: 0.95rem;
-    }
-    .search-wrap i {
-      position: absolute;
-      left: 0.95rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #6e6e73;
+      top: 28px;
+      left: 0; right: 0; bottom: 70px;
+      padding: 20px;
+      overflow: auto;
     }
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-      gap: 1.4rem 1rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      justify-items: center;
+      grid-template-columns: repeat(auto-fill, 92px);
+      gap: 22px 18px;
+      justify-content: start;
     }
     .app {
       display: flex;
       flex-direction: column;
       align-items: center;
-      cursor: pointer;
       width: 88px;
-      text-align: center;
+      cursor: pointer;
     }
     .app-icon {
       width: 72px;
       height: 72px;
-      border-radius: 18px;
+      border-radius: 16px;
       background-size: cover;
       background-position: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.5);
       border: 1px solid rgba(255,255,255,0.25);
+      transition: transform 0.15s;
     }
-    .app:hover .app-icon {
-      transform: scale(1.08);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-    }
+    .app:hover .app-icon { transform: scale(1.08); }
     .app-label {
-      margin-top: 0.4rem;
-      font-size: 0.72rem;
-      color: white;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-      font-weight: 500;
+      margin-top: 6px;
+      font-size: 11.5px;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
       max-width: 90px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    body.light .app-label { text-shadow: 0 1px 2px rgba(255,255,255,0.8); color: #1d1d1f; }
     .dock {
       position: fixed;
-      bottom: 12px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.45);
       backdrop-filter: blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 22px;
-      padding: 0.5rem 0.8rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 18px;
+      padding: 6px 10px;
       display: flex;
-      gap: 0.5rem;
-      z-index: 40;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      gap: 8px;
+      z-index: 50;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
     }
     .dock-item {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 12px;
       background-size: cover;
-      background-position: center;
       cursor: pointer;
       transition: transform 0.15s;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    .dock-item:hover { transform: scale(1.15) translateY(-4px); }
-    #player-modal {
+    .dock-item:hover { transform: scale(1.15) translateY(-6px); }
+    .control-center {
       position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
+      top: 36px;
+      right: 12px;
+      width: 340px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(40px) saturate(200%);
+      border-radius: 18px;
+      padding: 14px;
       display: none;
-      z-index: 100;
-      backdrop-filter: blur(12px);
+      z-index: 90;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      color: #1d1d1f;
     }
-    #player-modal.active { display: block; }
-    #game-iframe { width: 100%; height: 100%; border: none; }
-    .close-btn {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255,255,255,0.2);
-      color: white;
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    .control-center.open { display: block; }
+    .cc-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .cc-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.5);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
       cursor: pointer;
-      z-index: 10;
-      backdrop-filter: blur(10px);
+      font-size: 13px;
+    }
+    .cc-btn:hover { background: rgba(255,255,255,0.7); }
+    .window {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      height: 75vh;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      display: none;
+      flex-direction: column;
+      z-index: 80;
+      overflow: hidden;
+    }
+    .window.active { display: flex; }
+    .window-titlebar {
+      height: 38px;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    .traffic {
+      display: flex;
+      gap: 8px;
+    }
+    .tl { width: 12px; height: 12px; border-radius: 50%; }
+    .tl.red { background: #ff5f57; }
+    .tl.yellow { background: #febc2e; }
+    .tl.green { background: #28c840; }
+    .window-title { flex: 1; text-align: center; font-size: 13px; color: #1d1d1f; font-weight: 500; }
+    .window-content { flex: 1; }
+    .window-content iframe { width: 100%; height: 100%; border: none; }
+    .spotlight {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(30px);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      z-index: 95;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+    .spotlight.open { display: block; }
+    .spotlight input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      outline: none;
+      color: #1d1d1f;
     }
   </style>
 </head>
 <body>
-  <div class="browser-chrome">
-    <div class="traffic-lights">
-      <div class="light red"></div>
-      <div class="light yellow"></div>
-      <div class="light green"></div>
+  <div class="menu-bar">
+    <div class="menu-left">
+      <span class="menu-item">🍎</span>
+      <span class="menu-item">Finder</span>
+      <span class="menu-item">File</span>
+      <span class="menu-item">Edit</span>
+      <span class="menu-item">View</span>
+      <span class="menu-item" onclick="toggleSpotlight()">Go</span>
     </div>
-    <button class="nav-btn" id="back"><i data-lucide="chevron-left"></i></button>
-    <button class="nav-btn" id="forward"><i data-lucide="chevron-right"></i></button>
-    <button class="nav-btn" id="reload"><i data-lucide="rotate-cw"></i></button>
-    <button class="nav-btn" id="home-btn"><i data-lucide="home"></i></button>
-    <div class="address-bar">
-      <i data-lucide="lock" style="width:14px;height:14px;color:#28c840;"></i>
-      <input type="text" id="url-input" placeholder="aether://home" value="aether://home">
+    <div class="menu-right">
+      <span class="status-icon" onclick="toggleCC()"><i data-lucide="sliders-horizontal"></i></span>
+      <span class="status-icon"><i data-lucide="wifi"></i></span>
+      <span class="status-icon"><i data-lucide="battery-full"></i></span>
+      <span id="clock" class="status-icon"></span>
     </div>
   </div>
 
-  <div class="main">
-    <div id="home">
-      <div class="hero">
-        <h1>Aether</h1>
-        <p>one more game, then bed</p>
-      </div>
-      <div class="search-wrap">
-        <i data-lucide="search"></i>
-        <input type="text" id="search" placeholder="Search apps..." oninput="filterGames()">
-      </div>
-      <div class="apps-grid" id="apps-grid"></div>
-    </div>
-    <iframe id="browser-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+  <div class="desktop">
+    <div class="apps-grid" id="apps-grid"></div>
   </div>
 
   <div class="dock" id="dock"></div>
 
-  <div id="player-modal">
-    <button class="close-btn" onclick="closePlayer()"><i data-lucide="x"></i></button>
-    <iframe id="game-iframe" allowfullscreen></iframe>
+  <div class="control-center" id="control-center">
+    <div class="cc-row">
+      <div class="cc-btn" onclick="setWallpaper('dark')">Dark Wallpaper</div>
+      <div class="cc-btn" onclick="setWallpaper('light')">Light Wallpaper</div>
+    </div>
+    <div class="cc-row">
+      <div class="cc-btn" onclick="toggleSpotlight()">Spotlight</div>
+      <div class="cc-btn" onclick="showHome()">Home</div>
+    </div>
+    <div class="cc-btn" style="margin-top:8px;" onclick="toggleCC()">Close</div>
+  </div>
+
+  <div class="spotlight" id="spotlight">
+    <input type="text" id="url-input" placeholder="Search or type a URL..." autofocus>
+  </div>
+
+  <div class="window" id="app-window">
+    <div class="window-titlebar">
+      <div class="traffic">
+        <div class="tl red" onclick="closeWindow()"></div>
+        <div class="tl yellow"></div>
+        <div class="tl green"></div>
+      </div>
+      <div class="window-title" id="window-title">App</div>
+    </div>
+    <div class="window-content">
+      <iframe id="app-iframe" allowfullscreen></iframe>
+    </div>
   </div>
 
   <script>
@@ -291,76 +271,70 @@
       { title: "Slime Rancher", image: "https://raw.githubusercontent.com/Qixeley/unblocked-games-site/main/Slimerancher_OFFLINEBUILD.html", url: "Slimerancher_OFFLINEBUILD.html" }
     ];
 
-    let filtered = [...games];
-    const urlInput = document.getElementById('url-input');
-    const home = document.getElementById('home');
-    const frame = document.getElementById('browser-frame');
-    const SCRAMJET_EMBED = 'https://destroyed12121.github.io/staticsjv2/embed.html#';
+    const SCRAMJET = 'https://destroyed12121.github.io/staticsjv2/embed.html#';
 
     function renderApps() {
-      document.getElementById('apps-grid').innerHTML = filtered.map(g => `
-        <div class="app" onclick="playGame('${g.url}')">
-          <div class="app-icon" style="background-image:url('${g.image || ''}')"></div>
+      document.getElementById('apps-grid').innerHTML = games.map(g => `
+        <div class="app" onclick="openApp('${g.url}', '${g.title}')">
+          <div class="app-icon" style="background-image:url('${g.image}')"></div>
           <div class="app-label">${g.title}</div>
         </div>
       `).join('');
-      lucide.createIcons();
     }
 
     function renderDock() {
-      const dockGames = games.slice(0, 7);
-      document.getElementById('dock').innerHTML = dockGames.map(g => `
-        <div class="dock-item" style="background-image:url('${g.image || ''}')" onclick="playGame('${g.url}')" title="${g.title}"></div>
+      document.getElementById('dock').innerHTML = games.slice(0,8).map(g => `
+        <div class="dock-item" style="background-image:url('${g.image}')" onclick="openApp('${g.url}', '${g.title}')" title="${g.title}"></div>
       `).join('');
     }
 
-    function filterGames() {
-      const q = document.getElementById('search').value.toLowerCase();
-      filtered = games.filter(g => g.title.toLowerCase().includes(q));
-      renderApps();
+    function openApp(url, title) {
+      document.getElementById('window-title').textContent = title;
+      document.getElementById('app-iframe').src = url;
+      document.getElementById('app-window').classList.add('active');
     }
 
-    function loadUrl(url) {
-      if (!url) return;
-      if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
-      urlInput.value = url;
-      frame.src = SCRAMJET_EMBED + encodeURIComponent(url);
-      frame.style.display = 'block';
-      home.style.display = 'none';
+    function closeWindow() {
+      document.getElementById('app-window').classList.remove('active');
+      document.getElementById('app-iframe').src = '';
+    }
+
+    function toggleCC() {
+      document.getElementById('control-center').classList.toggle('open');
+    }
+
+    function toggleSpotlight() {
+      const s = document.getElementById('spotlight');
+      s.classList.toggle('open');
+      if (s.classList.contains('open')) document.getElementById('url-input').focus();
+    }
+
+    function setWallpaper(mode) {
+      document.body.classList.toggle('light', mode === 'light');
     }
 
     function showHome() {
-      frame.style.display = 'none';
-      frame.src = '';
-      home.style.display = 'block';
-      urlInput.value = 'aether://home';
+      closeWindow();
+      document.getElementById('control-center').classList.remove('open');
     }
 
-    urlInput.addEventListener('keydown', e => {
+    document.getElementById('url-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') {
-        const val = urlInput.value.trim();
-        if (val === 'aether://home' || val === '') showHome();
-        else loadUrl(val);
+        let url = e.target.value.trim();
+        if (!url) return;
+        if (!url.startsWith('http')) url = 'https://' + url;
+        openApp(SCRAMJET + encodeURIComponent(url), url);
+        document.getElementById('spotlight').classList.remove('open');
+        e.target.value = '';
       }
     });
 
-    document.getElementById('home-btn').onclick = showHome;
-    document.getElementById('reload').onclick = () => {
-      if (frame.style.display === 'block') frame.src = frame.src;
-      else location.reload();
-    };
-    document.getElementById('back').onclick = () => history.back();
-    document.getElementById('forward').onclick = () => history.forward();
-
-    function playGame(url) {
-      document.getElementById('game-iframe').src = url;
-      document.getElementById('player-modal').classList.add('active');
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
     }
-
-    function closePlayer() {
-      document.getElementById('player-modal').classList.remove('active');
-      document.getElementById('game-iframe').src = '';
-    }
+    setInterval(updateClock, 10000);
+    updateClock();
 
     renderApps();
     renderDock();
