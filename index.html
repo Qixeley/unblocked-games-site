@@ -113,13 +113,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.22);
     }
     .dock-item:hover { transform: scale(1.18) translateY(-8px); }
-    .dock-separator {
-      width: 1px;
-      height: 42px;
-      background: rgba(0,0,0,0.18);
-      margin: 0 4px;
-      align-self: center;
-    }
     .control-center, .settings-window {
       position: fixed;
       background: rgba(255,255,255,0.62);
@@ -293,15 +286,15 @@
 
     const systemApps = [
       { title: "Finder", image: "https://s3-new.macosicons.com/macosicons/parse/low_res_finder_yQX4YSbdrz-d605b2ed42.png", action: "home" },
-      { title: "Safari", image: fav("apple.com"), action: "url", url: "https://www.google.com" },
-      { title: "Mail", image: fav("icloud.com"), action: "url", url: "https://mail.google.com" },
-      { title: "Messages", image: fav("apple.com"), action: "url", url: "https://web.whatsapp.com" },
-      { title: "Photos", image: fav("icloud.com"), action: "url", url: "https://photos.google.com" },
-      { title: "Calendar", image: fav("google.com"), action: "url", url: "https://calendar.google.com" },
-      { title: "Notes", image: fav("apple.com"), action: "url", url: "https://keep.google.com" },
-      { title: "Music", image: fav("music.apple.com"), action: "url", url: "https://music.youtube.com" },
-      { title: "Settings", image: fav("apple.com"), action: "settings" },
-      { title: "Trash", image: fav("apple.com"), action: "home" }
+      { title: "Safari", image: "https://s3-new.macosicons.com/macosicons/parse/low_res_safari_NLHwHAJXFX-18d127ed72.png", action: "url", url: "https://www.google.com" },
+      { title: "Mail", image: "https://s3-new.macosicons.com/macosicons/parse/Mail_maicelo_lowResPng.png", action: "url", url: "https://mail.google.com" },
+      { title: "Messages", image: "https://s3-new.macosicons.com/macosicons/parse/Messages_lowRes.png", action: "url", url: "https://web.whatsapp.com" },
+      { title: "Photos", image: "https://s3-new.macosicons.com/macosicons/parse/Photos_lowRes.png", action: "url", url: "https://photos.google.com" },
+      { title: "Calendar", image: "https://s3-new.macosicons.com/macosicons/parse/Calendar_lowRes.png", action: "url", url: "https://calendar.google.com" },
+      { title: "Notes", image: "https://s3-new.macosicons.com/macosicons/parse/Notes_lowRes.png", action: "url", url: "https://keep.google.com" },
+      { title: "Music", image: "https://s3-new.macosicons.com/macosicons/parse/low_res_1796329913630-0fc78a9134.png", action: "url", url: "https://music.youtube.com" },
+      { title: "Settings", image: "https://s3-new.macosicons.com/macosicons/parse/System_Settings_lowRes.png", action: "settings" },
+      { title: "Trash", image: "https://s3-new.macosicons.com/macosicons/parse/Trash_lowRes.png", action: "home" }
     ];
 
     const games = [
