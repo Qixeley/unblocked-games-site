@@ -1,1 +1,369 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unblocked Games | Play Free Online</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: #2a2a2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: #111;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .tab:hover { background: #222; color: var(--text); }
+    .tab.active {
+      background: var(--accent);
+      color: white;
+    }
+    .content {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .game-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .game-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #222;
+    }
+    .game-card .info {
+      padding: 1rem;
+    }
+    .game-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .game-card p { color: var(--muted); font-size: 0.85rem; }
+    #player-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    #player-modal.active { display: flex; }
+    #player-container {
+      width: 90vw;
+      height: 85vh;
+      background: #000;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    #game-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #ef4444;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 10;
+    }
+    .proxy-box, .settings-box {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    input, button, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #111;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: var(--accent-hover); }
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <i data-lucide="gamepad-2" style="width:32px;height:32px;color:#6366f1"></i>
+    <h1>Unblocked Games</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="games">
+      <i data-lucide="joystick"></i> Games
+    </button>
+    <button class="tab" data-tab="proxy">
+      <i data-lucide="shield"></i> Proxy
+    </button>
+    <button class="tab" data-tab="settings">
+      <i data-lucide="settings"></i> Settings
+    </button>
+  </nav>
+
+  <div class="content">
+    <!-- Games Tab -->
+    <div id="games" class="tab-panel active">
+      <div class="games-grid" id="games-grid"></div>
+    </div>
+
+    <!-- Proxy Tab -->
+    <div id="proxy" class="tab-panel">
+      <div class="proxy-box">
+        <h2 style="margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+          <i data-lucide="globe"></i> Web Proxy
+        </h2>
+        <p style="color:var(--muted); margin-bottom:1rem;">Enter a URL to browse through the proxy. Works best for simple sites.</p>
+        <input type="url" id="proxy-url" placeholder="https://example.com" value="https://www.wikipedia.org">
+        <button onclick="loadProxy()">Load Site</button>
+        <div id="proxy-frame-container" style="margin-top:1rem; display:none;">
+          <iframe id="proxy-iframe" style="width:100%; height:70vh; border:1px solid var(--border); border-radius:8px;" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settings" class="tab-panel">
+      <div class="settings-box">
+        <h2 style="margin-bottom:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+          <i data-lucide="sliders"></i> Settings
+        </h2>
+        <div class="settings-row">
+          <span>Dark Mode</span>
+          <input type="checkbox" id="dark-mode" checked onchange="toggleTheme()">
+        </div>
+        <div class="settings-row">
+          <span>Show Game Descriptions</span>
+          <input type="checkbox" id="show-desc" checked>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <label>Accent Color</label>
+          <select id="accent-color" onchange="changeAccent(this.value)">
+            <option value="#6366f1">Indigo</option>
+            <option value="#10b981">Emerald</option>
+            <option value="#f59e0b">Amber</option>
+            <option value="#ef4444">Red</option>
+            <option value="#8b5cf6">Violet</option>
+          </select>
+        </div>
+        <p style="margin-top:2rem; color:var(--muted); font-size:0.9rem;">
+          Site created for fun. Games are loaded from external sources. Use responsibly.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Player Modal -->
+  <div id="player-modal">
+    <div id="player-container">
+      <button class="close-btn" onclick="closePlayer()">&times;</button>
+      <iframe id="game-iframe" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <footer>
+    Unblocked Games Site • Powered by GitHub + GitHack • Icons by Lucide
+  </footer>
+
+  <script>
+    // Sample games - replace embeds with real working ones as needed
+    const games = [
+      {
+        title: "Slope",
+        desc: "Endless runner down the slope",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/6366f1?text=Slope",
+        url: "https://slopegame.online/game/slope/"
+      },
+      {
+        title: "1v1.LOL",
+        desc: "Build and battle",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/10b981?text=1v1.LOL",
+        url: "https://1v1.lol/"
+      },
+      {
+        title: "Retro Bowl",
+        desc: "American football management",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/f59e0b?text=Retro+Bowl",
+        url: "https://retrobowl.me/"
+      },
+      {
+        title: "Cookie Clicker",
+        desc: "Click the cookie!",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/ef4444?text=Cookie+Clicker",
+        url: "https://orteil.dashnet.org/cookieclicker/"
+      },
+      {
+        title: "Run 3",
+        desc: "Endless runner in space",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/8b5cf6?text=Run+3",
+        url: "https://www.coolmathgames.com/0-run-3"
+      },
+      {
+        title: "2048",
+        desc: "Slide tiles to 2048",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/06b6d4?text=2048",
+        url: "https://play2048.co/"
+      },
+      {
+        title: "Snake",
+        desc: "Classic snake game",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/22c55e?text=Snake",
+        url: "https://playsnake.org/"
+      },
+      {
+        title: "Tetris",
+        desc: "Stack the blocks",
+        thumb: "https://via.placeholder.com/400x250/1a1a1a/ec4899?text=Tetris",
+        url: "https://tetris.com/play-tetris"
+      }
+    ];
+
+    function renderGames() {
+      const grid = document.getElementById('games-grid');
+      grid.innerHTML = games.map(g => `
+        <div class="game-card" onclick="playGame('${g.url}')">
+          <img src="${g.thumb}" alt="${g.title}">
+          <div class="info">
+            <h3>${g.title}</h3>
+            <p>${g.desc}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function playGame(url) {
+      document.getElementById('game-iframe').src = url;
+      document.getElementById('player-modal').classList.add('active');
+    }
+
+    function closePlayer() {
+      document.getElementById('player-modal').classList.remove('active');
+      document.getElementById('game-iframe').src = '';
+    }
+
+    function loadProxy() {
+      const url = document.getElementById('proxy-url').value;
+      if (!url) return;
+      const container = document.getElementById('proxy-frame-container');
+      const iframe = document.getElementById('proxy-iframe');
+      iframe.src = url;
+      container.style.display = 'block';
+    }
+
+    function toggleTheme() {
+      const dark = document.getElementById('dark-mode').checked;
+      document.documentElement.style.setProperty('--bg', dark ? '#0f0f0f' : '#f8fafc');
+      document.documentElement.style.setProperty('--card', dark ? '#1a1a1a' : '#ffffff');
+      document.documentElement.style.setProperty('--text', dark ? '#f5f5f5' : '#0f172a');
+      document.documentElement.style.setProperty('--muted', dark ? '#a3a3a3' : '#64748b');
+      document.documentElement.style.setProperty('--border', dark ? '#2a2a2a' : '#e2e8f0');
+    }
+
+    function changeAccent(color) {
+      document.documentElement.style.setProperty('--accent', color);
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Init
+    renderGames();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
